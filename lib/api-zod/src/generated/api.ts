@@ -14,3 +14,329 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary List all conversations
+ */
+export const ListGeminiConversationsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListGeminiConversationsResponse = zod.array(
+  ListGeminiConversationsResponseItem,
+);
+
+/**
+ * @summary Create a new conversation
+ */
+export const CreateGeminiConversationBody = zod.object({
+  title: zod.string(),
+  language: zod.string().optional(),
+  userId: zod.number().optional(),
+});
+
+/**
+ * @summary Get conversation with messages
+ */
+export const GetGeminiConversationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetGeminiConversationResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  createdAt: zod.coerce.date(),
+  messages: zod.array(
+    zod.object({
+      id: zod.number(),
+      conversationId: zod.number(),
+      role: zod.string(),
+      content: zod.string(),
+      createdAt: zod.coerce.date(),
+    }),
+  ),
+});
+
+/**
+ * @summary Delete a conversation
+ */
+export const DeleteGeminiConversationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary List messages in a conversation
+ */
+export const ListGeminiMessagesParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const ListGeminiMessagesResponseItem = zod.object({
+  id: zod.number(),
+  conversationId: zod.number(),
+  role: zod.string(),
+  content: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListGeminiMessagesResponse = zod.array(
+  ListGeminiMessagesResponseItem,
+);
+
+/**
+ * @summary Send a message and receive an AI response (SSE stream)
+ */
+export const SendGeminiMessageParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const SendGeminiMessageBody = zod.object({
+  content: zod.string(),
+  language: zod.string().optional(),
+  userId: zod.number().optional(),
+});
+
+/**
+ * @summary Generate an image from a text prompt
+ */
+export const GenerateGeminiImageBody = zod.object({
+  prompt: zod.string(),
+});
+
+export const GenerateGeminiImageResponse = zod.object({
+  b64_json: zod.string(),
+  mimeType: zod.string(),
+});
+
+/**
+ * @summary Register a new user
+ */
+export const SignupBody = zod.object({
+  fullName: zod.string(),
+  email: zod.string(),
+  phone: zod.string(),
+  password: zod.string(),
+  language: zod.string().optional(),
+});
+
+/**
+ * @summary Login user
+ */
+export const LoginBody = zod.object({
+  email: zod.string(),
+  password: zod.string(),
+});
+
+export const LoginResponse = zod.object({
+  user: zod.object({
+    id: zod.number(),
+    appUserId: zod.string(),
+    fullName: zod.string(),
+    email: zod.string(),
+    phone: zod.string(),
+    age: zod.number().nullish(),
+    address: zod.string().nullish(),
+    state: zod.string().nullish(),
+    language: zod.string(),
+    voterIdStatus: zod.string().nullish(),
+    voterIdNumber: zod.string().nullish(),
+    profileImageUrl: zod.string().nullish(),
+    createdAt: zod.coerce.date(),
+  }),
+  token: zod.string(),
+});
+
+/**
+ * @summary Logout user
+ */
+export const LogoutResponse = zod.object({
+  message: zod.string(),
+});
+
+/**
+ * @summary Get current user
+ */
+export const GetMeResponse = zod.object({
+  id: zod.number(),
+  appUserId: zod.string(),
+  fullName: zod.string(),
+  email: zod.string(),
+  phone: zod.string(),
+  age: zod.number().nullish(),
+  address: zod.string().nullish(),
+  state: zod.string().nullish(),
+  language: zod.string(),
+  voterIdStatus: zod.string().nullish(),
+  voterIdNumber: zod.string().nullish(),
+  profileImageUrl: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Get user profile
+ */
+export const GetProfileResponse = zod.object({
+  id: zod.number(),
+  appUserId: zod.string(),
+  fullName: zod.string(),
+  email: zod.string(),
+  phone: zod.string(),
+  age: zod.number().nullish(),
+  address: zod.string().nullish(),
+  state: zod.string().nullish(),
+  language: zod.string(),
+  voterIdStatus: zod.string().nullish(),
+  voterIdNumber: zod.string().nullish(),
+  profileImageUrl: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Update user profile
+ */
+export const UpdateProfileBody = zod.object({
+  fullName: zod.string().optional(),
+  age: zod.number().optional(),
+  phone: zod.string().optional(),
+  address: zod.string().optional(),
+  state: zod.string().optional(),
+  language: zod.string().optional(),
+  voterIdNumber: zod.string().optional(),
+  profileImageUrl: zod.string().optional(),
+});
+
+export const UpdateProfileResponse = zod.object({
+  id: zod.number(),
+  appUserId: zod.string(),
+  fullName: zod.string(),
+  email: zod.string(),
+  phone: zod.string(),
+  age: zod.number().nullish(),
+  address: zod.string().nullish(),
+  state: zod.string().nullish(),
+  language: zod.string(),
+  voterIdStatus: zod.string().nullish(),
+  voterIdNumber: zod.string().nullish(),
+  profileImageUrl: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary List user notifications
+ */
+export const ListNotificationsResponseItem = zod.object({
+  id: zod.number(),
+  userId: zod.number().nullish(),
+  message: zod.string(),
+  type: zod.string(),
+  isRead: zod.boolean(),
+  createdAt: zod.coerce.date(),
+});
+export const ListNotificationsResponse = zod.array(
+  ListNotificationsResponseItem,
+);
+
+/**
+ * @summary Create a notification
+ */
+export const CreateNotificationBody = zod.object({
+  message: zod.string(),
+  type: zod.string(),
+});
+
+/**
+ * @summary Mark notification as read
+ */
+export const MarkNotificationReadParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const MarkNotificationReadResponse = zod.object({
+  id: zod.number(),
+  userId: zod.number().nullish(),
+  message: zod.string(),
+  type: zod.string(),
+  isRead: zod.boolean(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary List user applications
+ */
+export const ListApplicationsResponseItem = zod.object({
+  id: zod.number(),
+  userId: zod.number(),
+  type: zod.string(),
+  data: zod.record(zod.string(), zod.unknown()),
+  status: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListApplicationsResponse = zod.array(ListApplicationsResponseItem);
+
+/**
+ * @summary Create a new application (voter ID or complaint)
+ */
+export const CreateApplicationBody = zod.object({
+  type: zod.string(),
+  data: zod.record(zod.string(), zod.unknown()),
+});
+
+/**
+ * @summary Submit an application
+ */
+export const SubmitApplicationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const SubmitApplicationResponse = zod.object({
+  id: zod.number(),
+  userId: zod.number(),
+  type: zod.string(),
+  data: zod.record(zod.string(), zod.unknown()),
+  status: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary List candidates optionally filtered by state
+ */
+export const ListCandidatesQueryParams = zod.object({
+  state: zod.coerce.string().optional(),
+});
+
+export const ListCandidatesResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  party: zod.string(),
+  symbol: zod.string(),
+  state: zod.string(),
+  constituency: zod.string(),
+  description: zod.string().nullish(),
+});
+export const ListCandidatesResponse = zod.array(ListCandidatesResponseItem);
+
+/**
+ * @summary Get candidate details
+ */
+export const GetCandidateParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetCandidateResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  party: zod.string(),
+  symbol: zod.string(),
+  state: zod.string(),
+  constituency: zod.string(),
+  description: zod.string().nullish(),
+});
+
+/**
+ * @summary Agentic AI chat endpoint with intent detection (SSE stream)
+ */
+export const AgentChatBody = zod.object({
+  message: zod.string(),
+  language: zod.string(),
+  userId: zod.number().optional(),
+});

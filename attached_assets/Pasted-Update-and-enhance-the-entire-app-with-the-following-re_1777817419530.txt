@@ -1,0 +1,113 @@
+Update and enhance the entire app with the following requirements. App name should be "V Mitra".
+
+🌍 GLOBAL LANGUAGE SYSTEM (VERY IMPORTANT)
+- Maintain a global selectedLanguage state
+- Translate EVERYTHING dynamically into selected language:
+  - UI (headings, buttons, labels)
+  - Chatbot responses
+  - Agentic AI responses
+  - Notifications
+  - Guide content
+  - Candidate details
+  - Voice output (text-to-speech)
+- No hardcoded English text should remain
+- All APIs must send and receive selectedLanguage
+
+🎤 VOICE + LISTEN FEATURE
+- Add “Listen” button on every page
+- On click: explain that page in selected language using speech
+- Fix speech stopping issue:
+  - Split long text into chunks
+  - Speak continuously without cutting
+  - Add play/pause/stop controls
+
+👤 PROFILE PAGE (FULL FEATURE)
+Add fields:
+- Full Name
+- Age
+- Phone Number
+- Address
+- Verified Voter ID (input + status)
+- Profile Image Upload
+
+Features:
+- Store all data in database
+- Auto-fill this data in all AI/agentic flows
+- Generate a unique App User ID for each user
+- Show profile summary clearly
+
+📞 ELECTION OFFICE CALL FEATURE
+- Add “Call Election Office” section
+- Include:
+  - National helpline number
+  - State-wise helpline numbers
+- Add warning note:
+  "If you see illegal election activity, please report immediately."
+
+🤖 AGENTIC AI (CRITICAL FIX)
+- AI should NOT ask everything at once
+- Ask step-by-step questions in selected language
+- Flow:
+  1. Detect user intent
+  2. Fetch saved user data
+  3. Auto-fill available fields
+  4. Ask only missing details ONE BY ONE
+  5. Show final structured form
+  6. Allow Confirm / Edit
+- Improve accuracy using clear structured prompts
+- Responses must be simple and clear
+
+🧠 CHAT + AI BEHAVIOR
+- Always respond in selected language
+- Use simple explanations for illiterate users
+- Provide step-by-step answers
+- Add short explanations automatically when needed
+
+🗳️ CANDIDATES PAGE
+- Show candidates based on selected state
+- Add search by state option
+- Display:
+  - Candidate name
+  - Party name
+  - Symbol
+- Translate everything into selected language
+- Add “Explain” button:
+  - AI explains each party simply in selected language
+
+🔔 NOTIFICATIONS SYSTEM (UPGRADE)
+Add features:
+- Read / Unread
+- Save / Bookmark
+- Listen (text-to-speech)
+- Translate all notifications into selected language
+- Generate smart notifications (mock + AI-based)
+
+📚 GUIDE + EDUCATION SECTION
+- Add clear election guide:
+  - What is election
+  - How to vote
+  - Voter ID process
+  - Campaign explanation
+- Add AI explanation for each topic
+- Include “Listen” option
+- Keep content very simple
+
+🎨 UI/UX IMPROVEMENTS
+- Clean modern design
+- Large buttons for accessibility
+- Icons with text
+- Smooth animations (page transitions, button clicks)
+- Neumorphism style for login page
+- Consistent layout across app
+
+🔐 DATA + AUTO-FILL
+- Never ask same details again if already saved
+- Always use stored profile data in AI flows
+- Ensure smooth user experience
+
+⚡ FINAL REQUIREMENTS
+- Fast response
+- No broken features
+- Fully connected frontend + backend
+- AI integrated across all pages
+- App must feel like a real assistant for elections“V Mitra – AI Election Assistant for All Citizens (including illiterate users)”

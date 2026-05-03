@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "V Mitra - AI Election Assistant"
+version = "1.0.0"
+id = "artifacts/v-mitra"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20632
+
+[services.development]
+run = "pnpm --filter @workspace/v-mitra run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/v-mitra", "run", "build" ]
+publicDir = "artifacts/v-mitra/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20632"
+BASE_PATH = "/"

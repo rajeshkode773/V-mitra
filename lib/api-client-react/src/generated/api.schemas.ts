@@ -8,3 +8,154 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface GeminiConversation {
+  id: number;
+  title: string;
+  createdAt: string;
+}
+
+export interface GeminiMessage {
+  id: number;
+  conversationId: number;
+  role: string;
+  content: string;
+  createdAt: string;
+}
+
+export interface CreateGeminiConversationBody {
+  title: string;
+  language?: string;
+  userId?: number;
+}
+
+export interface SendGeminiMessageBody {
+  content: string;
+  language?: string;
+  userId?: number;
+}
+
+export interface GeminiConversationWithMessages {
+  id: number;
+  title: string;
+  createdAt: string;
+  messages: GeminiMessage[];
+}
+
+export interface GenerateGeminiImageBody {
+  prompt: string;
+}
+
+export interface GenerateGeminiImageResponse {
+  b64_json: string;
+  mimeType: string;
+}
+
+export interface GeminiError {
+  error: string;
+}
+
+export interface SignupBody {
+  fullName: string;
+  email: string;
+  phone: string;
+  password: string;
+  language?: string;
+}
+
+export interface LoginBody {
+  email: string;
+  password: string;
+}
+
+export interface User {
+  id: number;
+  appUserId: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  age?: number | null;
+  address?: string | null;
+  state?: string | null;
+  language: string;
+  voterIdStatus?: string | null;
+  voterIdNumber?: string | null;
+  profileImageUrl?: string | null;
+  createdAt: string;
+}
+
+export interface AuthResponse {
+  user: User;
+  token: string;
+}
+
+export interface UpdateProfileBody {
+  fullName?: string;
+  age?: number;
+  phone?: string;
+  address?: string;
+  state?: string;
+  language?: string;
+  voterIdNumber?: string;
+  profileImageUrl?: string;
+}
+
+export interface Notification {
+  id: number;
+  userId?: number | null;
+  message: string;
+  type: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export interface CreateNotificationBody {
+  message: string;
+  type: string;
+}
+
+export type ApplicationData = { [key: string]: unknown };
+
+export interface Application {
+  id: number;
+  userId: number;
+  type: string;
+  data: ApplicationData;
+  status: string;
+  createdAt: string;
+}
+
+export type CreateApplicationBodyData = { [key: string]: unknown };
+
+export interface CreateApplicationBody {
+  type: string;
+  data: CreateApplicationBodyData;
+}
+
+export interface Candidate {
+  id: number;
+  name: string;
+  party: string;
+  symbol: string;
+  state: string;
+  constituency: string;
+  description?: string | null;
+}
+
+export interface AgentChatBody {
+  message: string;
+  language: string;
+  userId?: number;
+}
+
+export interface SuccessResponse {
+  message: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+}
+
+export type ListCandidatesParams = {
+  state?: string;
+};
