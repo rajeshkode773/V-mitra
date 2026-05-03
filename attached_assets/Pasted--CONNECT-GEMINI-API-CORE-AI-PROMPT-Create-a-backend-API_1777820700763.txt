@@ -1,0 +1,236 @@
+. CONNECT GEMINI API (CORE AI)
+🔥 PROMPT
+Create a backend API for AI chat using Gemini API.
+
+Endpoint:
+POST /api/chat
+
+Input:
+{
+  "message": string,
+  "language": string,
+  "userId": string
+}
+
+Process:
+- Send request to Gemini API
+- Use prompt:
+  "You are an election assistant for India. 
+   Explain simply for illiterate users.
+   Translate response to the given language."
+
+- Return:
+{
+  "reply": string
+}
+
+IMPORTANT:
+- Store Gemini API key securely in environment variables
+- Do not expose API key to frontend
+🗄️ 2. MONGODB DATABASE SETUP
+🔥 PROMPT
+Set up MongoDB database integration.
+
+Create collections:
+
+1. users
+- _id
+- fullName
+- age
+- phone
+- email
+- address
+- language
+- createdAt
+
+2. chats
+- _id
+- userId
+- message
+- reply
+- timestamp
+
+3. applications
+- _id
+- userId
+- type (voter_id, complaint)
+- data (JSON)
+- status (pending, sent)
+- createdAt
+
+4. notifications
+- _id
+- userId
+- message
+- read (true/false)
+- createdAt
+
+Ensure:
+- Proper schema validation
+- Auto timestamps
+🔐 3. AUTH SYSTEM (LOGIN + STORE USER)
+🔥 PROMPT
+Create authentication system using MongoDB.
+
+Endpoints:
+
+POST /api/signup
+- Save user details in database
+
+POST /api/login
+- Verify email and password
+- Return user data
+
+GET /api/profile
+- Return logged-in user details
+
+Features:
+- Store user securely
+- Use simple authentication (no JWT needed for now)
+- Save user preferences (language, location)
+
+IMPORTANT:
+- Auto-fill user data in future requests
+🤖 4. AGENTIC AI BACKEND (MAIN FEATURE)
+🔥 PROMPT
+Create Agentic AI backend system.
+
+Endpoint:
+POST /api/agent
+
+Input:
+{
+  "message": string,
+  "userId": string
+}
+
+Process:
+1. Detect user intent:
+   - Apply voter ID
+   - Send complaint
+   - Find booth
+
+2. Fetch user data from database
+
+3. Generate structured response:
+{
+  "type": "voter_id_application",
+  "fields": ["name", "age", "address"],
+  "autoFilledData": {...},
+  "message": "Confirm details"
+}
+
+4. Save request in applications collection
+
+Return structured response.
+
+IMPORTANT:
+- Use Gemini API for intent detection
+- Use stored user data automatically
+📩 5. SEND APPLICATION / EMAIL (SIMULATION + STORAGE)
+🔥 PROMPT
+Create API to submit applications.
+
+Endpoint:
+POST /api/submit
+
+Input:
+{
+  "userId": string,
+  "type": string,
+  "data": object
+}
+
+Process:
+- Save application in MongoDB
+- Mark status as "sent"
+- Generate confirmation message
+
+Return:
+{
+  "status": "success",
+  "message": "Application sent successfully"
+}
+
+IMPORTANT:
+- Simulate sending to election office
+- Keep history for user
+🔔 6. NOTIFICATION SYSTEM
+🔥 PROMPT
+Create notification system.
+
+Endpoint:
+GET /api/notifications
+
+POST /api/notifications/generate
+
+Logic:
+- Generate notifications based on:
+  - User location
+  - Time
+  - Election events (mock data)
+
+Examples:
+- "Elections are near your area"
+- "Register for voter ID"
+
+Store in MongoDB.
+
+Return list of notifications.
+
+Add:
+- Mark as read functionality
+🌍 7. LANGUAGE + TRANSLATION (GLOBAL)
+🔥 PROMPT
+Implement global language system.
+
+- Store user preferred language in database
+- Pass language in all API requests
+
+For every response:
+- Use Gemini API to translate output
+
+Ensure:
+- All APIs return translated content
+- Language is consistent across app
+💾 8. AUTO SAVE USER DATA (VERY IMPORTANT)
+🔥 PROMPT
+Enable automatic user data usage.
+
+- When user interacts with AI:
+  - Fetch profile from MongoDB
+  - Use it in responses
+
+Example:
+If user applies for voter ID:
+- Auto-fill name, age, address
+
+Ensure:
+- User is not asked repeatedly
+🔐 9. SECURITY (BASIC BUT IMPORTANT)
+🔥 PROMPT
+Improve backend security:
+
+- Hide all API keys in environment variables
+- Validate all inputs
+- Prevent empty or invalid requests
+- Protect user data
+
+Ensure safe database operations
+🔗 10. FRONTEND CONNECTION (FINAL)
+🔥 PROMPT
+Connect frontend to backend APIs.
+
+Use these endpoints:
+
+- /api/chat → chatbot
+- /api/agent → agentic AI
+- /api/profile → user data
+- /api/notifications → alerts
+- /api/submit → application
+
+Ensure:
+- Proper API calls
+- Loading states
+- Error handling
+- Dynamic UI updates

@@ -1,0 +1,453 @@
+work on all this things following    upto 1 to 7 steps                   
+   1. Generate final structured output:
+   - Application form
+   - Complaint letter
+
+Add buttons:
+- "Submit"
+- "Edit"
+
+On submit:
+- Call backend API
+- Store request
+- Show success message
+
+2.Make it step-by-step guided process.  POST Logic:
+
+detect intent (Gemini)
+return structured JSON:
+{
+  "type": "voter_id_application",
+  "fields": ["name", "age", "address"],
+  "message": "Please confirm details"/agentse:
+
+Location + time
+Mock data
+AI explanation
+🔥 PROMPT
+3.Create smart notification system.
+
+Notifications should be generated based on:
+- User location
+- Time
+
+Examples:
+- "Election scheduled near you"
+- "Register for voter ID"
+- "Voting tomorrow"
+
+Use AI to generate realistic messages.
+
+Add:
+- Text-to-speech reading
+- Notification history                                                           4.Create candidate and symbol information system.
+
+Features:
+- Show candidates based on user location (mock data)
+- Include:
+  - Name
+  - Party
+  - Symbol
+  - Short description
+
+When user asks:
+- "Who are candidates?"
+- "Show symbols"
+
+Display structured list.
+
+Use AI to explain candidates simply. [
+  {
+    "name": "Candidate A",
+    "party": "ABC Party",
+    "symbol": "🌾",
+    "area": "Andhra Pradesh"
+  }
+]5. Create login and signup page.
+
+Design:
+- Neumorphism style
+- Soft shadows
+- Rounded inputs
+
+Fields:
+- Email
+- Phone
+- Password
+
+After login:
+- Redirect to app
+- Store user data
+
+6.Add profile page:
+- Name
+- Age
+- Address
+- Auto-fill for AI forms text: `
+You are an expert election assistant for India.
+
+Rules:
+- Be accurate
+- Use simple language
+- Help illiterate users
+- Provide step-by-step guidance
+- Use user's location if available
+
+User: ${message}Create a backend API for AI chat using Gemini API.
+
+Endpoint:
+POST /api/chat
+
+Input:
+{
+  "message": string,
+  "language": string,
+  "userId": string
+}
+
+Process:
+- Send request to Gemini API
+- Use prompt:
+  "You are an election assistant for India. 
+   Explain simply for illiterate users.
+   Translate response to the given language."
+
+- Return:
+{
+  "reply": string
+}
+
+IMPORTANT:
+- Store Gemini API key securely in environment variables
+- Do not expose API key to frontend Set up MongoDB database integration.
+
+7.Create collections:
+
+1. users
+- _id
+- fullName
+- age
+- phone
+- email
+- address
+- language
+- createdAt
+
+2. chats
+- _id
+- userId
+- message
+- reply
+- timestamp
+
+3. applications
+- _id
+- userId
+- type (voter_id, complaint)
+- data (JSON)
+- status (pending, sent)
+- createdAt
+
+4. notifications
+- _id
+- userId
+- message
+- read (true/false)
+- createdAt
+
+Ensure:
+- Proper schema validation
+- Auto timestamps Create authentication system using MongoDB.
+
+Endpoints:
+
+POST /api/signup
+- Save user details in database
+
+POST /api/login
+- Verify email and password
+- Return user data
+
+GET /api/profile
+- Return logged-in user details
+
+Features:
+- Store user securely
+- Use simple authentication (no JWT needed for now)
+- Save user preferences (language, location)
+
+IMPORTANT:
+- Auto-fill user data in future requests Create Agentic AI backend system.
+
+Endpoint:
+POST /api/agent
+
+Input:
+{
+  "message": string,
+  "userId": string
+}
+
+Process:
+1. Detect user intent:
+   - Apply voter ID
+   - Send complaint
+   - Find booth
+
+2. Fetch user data from database
+
+3. Generate structured response:
+{
+  "type": "voter_id_application",
+  "fields": ["name", "age", "address"],
+  "autoFilledData": {...},
+  "message": "Confirm details"
+}
+
+4. Save request in applications collection
+
+Return structured response.
+
+IMPORTANT:
+- Use Gemini API for intent detection
+- Use stored user data automatically Create API to submit applications.
+
+Endpoint:
+POST /api/submit
+
+Input:
+{
+  "userId": string,
+  "type": string,
+  "data": object
+}
+
+Process:
+- Save application in MongoDB
+- Mark status as "sent"
+- Generate confirmation message
+
+Return:
+{
+  "status": "success",
+  "message": "Application sent successfully"
+}
+
+IMPORTANT:
+- Simulate sending to election office
+- Keep history for user Create notification system.
+
+Endpoint:
+GET /api/notifications
+
+POST /api/notifications/generate
+
+Logic:
+- Generate notifications based on:
+  - User location
+  - Time
+  - Election events (mock data)
+
+Examples:
+- "Elections are near your area"
+- "Register for voter ID"
+
+Store in MongoDB.
+
+Return list of notifications.
+
+Add:
+- Mark as read functionality Implement global language system.
+
+- Store user preferred language in database
+- Pass language in all API requests
+
+For every response:
+- Use Gemini API to translate output
+
+Ensure:
+- All APIs return translated content
+- Language is consistent across app Enable automatic user data usage.
+
+- When user interacts with AI:
+  - Fetch profile from MongoDB
+  - Use it in responses
+
+Example:
+If user applies for voter ID:
+- Auto-fill name, age, address
+
+Ensure:
+- User is not asked repeatedly Improve backend security:
+
+- Hide all API keys in environment variables
+- Validate all inputs
+- Prevent empty or invalid requests
+- Protect user data
+
+Ensure safe database operations Connect frontend to backend APIs.
+
+Use these endpoints:
+
+- /api/chat → chatbot
+- /api/agent → agentic AI
+- /api/profile → user data
+- /api/notifications → alerts
+- /api/submit → application
+
+Ensure:
+- Proper API calls
+- Loading states
+- Error handling
+- Dynamic UI updates Base44 (Frontend + Backend)
+   ↓
+MongoDB (Database)
+   ↓
+Gemini API (AI Brain)       Fix global language system completely.
+
+Create a global state: selectedLanguage
+
+When language changes:
+- Update all UI text (buttons, headings, labels)
+- Translate chatbot responses
+- Translate notifications
+- Translate guide content
+- Translate agentic AI responses
+
+For every API request:
+- Send selectedLanguage
+
+For every API response:
+- Ensure it is translated before displaying
+
+Remove all hardcoded English text.
+Ensure full dynamic translation across app.text: `
+You are an election assistant for India.
+
+Respond ONLY in ${language}.
+Use simple words for illiterate users.
+
+User: ${message}Fix text-to-speech system.
+
+Requirements:
+- Ensure speech completes fully without stopping
+- Split long text into smaller chunks and speak sequentially
+- Prevent interruption unless user stops manually
+- Add play/pause/stop controls
+
+Ensure speech works reliably for long responses.const chunks = text.match(/.{1,120}/g);Add "Listen" button on every page.
+
+When clicked:
+- Explain current page in user's selected language
+- Use text-to-speech
+
+Examples:
+- Home → explain app purpose
+- Map → explain how to find booths
+- Profile → explain stored data
+
+Keep explanation simple and short. Fix Agentic AI system.
+
+Make it step-by-step guided flow:
+
+1. Detect intent:
+   - Apply voter ID
+   - Complaint
+   - Booth info
+
+2. Fetch user profile automatically
+
+3. Auto-fill details:
+   - Name
+   - Age
+   - Address
+
+4. Ask only missing details
+
+5. Show structured form preview
+
+6. Add buttons:
+   - Confirm
+   - Edit
+
+7. On confirm:
+   - Save to database
+   - Show success message
+
+Ensure it behaves like assistant, not chat.Enhance authentication and profile system.
+
+Features:
+- Auto-fill user data during forms
+- Store user data permanently
+
+Add profile image upload:
+- Allow user to upload image
+- Store image URL in database
+- Display in profile page
+
+Ensure:
+- No repeated asking of same data Add smooth animations to all pages.
+
+Include:
+- Page transitions
+- Button click effects
+- Card hover animations
+- Loading animations
+
+Keep animations clean and modern (not heavy).Create Election Timeline feature.
+
+Show steps:
+1. Voter registration
+2. Campaign period
+3. Voting day
+4. Counting
+5. Results
+
+Display:
+- Timeline UI
+- Simple explanations
+- Visual icons
+
+Add "Listen" button for explanation. Create Election Education system.
+
+Topics:
+- What is election
+- How to vote
+- What is voter ID
+- What happens in campaigns
+
+Features:
+- Simple explanations
+- Visual cards
+- Voice explanation
+- Multi-language support
+
+Content should follow guidelines of Indian election system. Ensure notifications follow selected language.
+
+When generating notifications:
+- Translate message using AI
+- Store translated version
+
+Display notifications in user's language.text: `
+You are an expert election assistant for India.
+
+Rules:
+- Be accurate
+- Use simple language
+- Help illiterate users
+- Explain step-by-step
+- Respond in ${language}
+
+User: ${message}
+`AI Assistant (Gemini)
+│
+├── Voice (fixed)
+├── Full Language System
+├── Agentic AI (structured)
+├── Profile + Auto-fill
+├── Notifications
+├── Education Mode
+├── Election Timeline
+`
+`
+`

@@ -1,0 +1,159 @@
+Fix language system globally.
+
+Create a global variable: selectedLanguage
+
+Apply it to:
+- UI text (ALL headings, buttons, labels)
+- Chat responses
+- Agentic AI
+- Notifications
+- Guide
+- Candidate data
+- Voice output
+
+For every API call:
+- Include selectedLanguage
+
+For every response:
+- Translate using Gemini BEFORE rendering
+
+No English text should remain after switching language.
+🤖 2. AGENTIC AI (YOU SAID IT’S WEAK)
+
+👉 Right now it behaves like chatbot
+👉 You need workflow AI
+
+✅ FINAL FIX PROMPT
+Fix Agentic AI behavior.
+
+Do NOT ask all questions at once.
+
+Flow:
+1. Detect intent (voter ID / complaint / info)
+2. Fetch user profile
+3. Auto-fill known details
+4. Ask only ONE missing detail at a time
+5. After collecting all:
+   - Show structured form
+   - Add Confirm / Edit buttons
+
+Responses must be:
+- Step-by-step
+- In selected language
+- Simple for illiterate users
+🔊 3. SPEECH STOPPING ISSUE
+
+👉 This is technical, but easy fix
+
+✅ PROMPT
+Fix text-to-speech system.
+
+- Break long text into smaller chunks
+- Speak sequentially
+- Prevent stopping in middle
+- Add play/pause/stop
+
+Ensure full sentence reading.
+🎧 4. “LISTEN” BUTTON EVERYWHERE
+✅ PROMPT
+Add Listen button on every page.
+
+When clicked:
+- Explain current page in selected language
+- Use voice output
+
+Keep explanation short and simple.
+👤 5. PROFILE (YOU ASKED MANY THINGS)
+✅ PROMPT
+Enhance Profile page.
+
+Fields:
+- Full Name
+- Age
+- Phone
+- Address
+- Verified Voter ID
+- Profile Image upload
+
+Features:
+- Generate unique App User ID
+- Store all data
+- Auto-fill in all AI flows
+- Never ask same details again
+📞 6. ELECTION OFFICE CALL FEATURE
+✅ PROMPT
+Add Election Office Contact section.
+
+Include:
+- National helpline number
+- State-wise helpline numbers
+
+Add warning:
+"If you see illegal election activity, report immediately."
+
+Add call button functionality.
+🗳️ 7. CANDIDATES PAGE (IMPROVE)
+✅ PROMPT
+Improve Candidates page.
+
+Features:
+- Search by state
+- Show candidate list (mock data)
+- Include:
+  - Name
+  - Party
+  - Symbol
+
+Translate everything into selected language
+
+Add "Explain" button:
+- AI explains party simply in selected language
+🔔 8. NOTIFICATIONS UPGRADE
+✅ PROMPT
+Enhance notifications system.
+
+Features:
+- Read / Unread
+- Save / Bookmark
+- Listen (voice)
+- Translate into selected language
+
+Generate smart notifications using AI:
+- Based on time + location (mock)
+📚 9. GUIDE + EDUCATION (VERY IMPORTANT FOR JUDGES)
+✅ PROMPT
+Enhance Guide section.
+
+Topics:
+- What is election
+- How to vote
+- Voter ID process
+- Campaign rules
+
+Add:
+- AI explanation for each topic
+- Listen button
+- Simple language for illiterate users
+🎨 10. UI FINAL POLISH
+✅ PROMPT
+Improve UI/UX.
+
+- Large buttons
+- Icons + text
+- Smooth animations
+- Clean layout
+- Neumorphism login page
+
+Ensure accessibility for illiterate users.
+🧠 FINAL CRITICAL FIX (GEMINI ACCURACY)
+
+Update backend prompt everywhere:
+
+You are an expert election assistant for India.
+
+Rules:
+- Respond in ${language}
+- Use simple words
+- Explain step-by-step
+- Help illiterate users
+- Be accurate and practical
